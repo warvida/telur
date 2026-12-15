@@ -123,6 +123,19 @@ details p{margin:.6rem 0 0;color:var(--muted)}
 .map{margin:1.5rem 0 1.2rem;border:2px solid var(--ink);border-radius:12px;overflow:hidden;aspect-ratio:16/9;max-height:420px;background:var(--surface)}
 .map iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:600px){.map{aspect-ratio:4/3}}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 .5rem}
+.chip{font:600 .95rem "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:999px;padding:.5rem 1.1rem;min-height:44px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--yolk);border-color:var(--yolk);color:var(--on-yolk)}
+.dishes{list-style:none;margin:0;padding:0}
+.dishes li{padding:1rem 0;border-bottom:1px solid var(--line)}
+.dishes li[hidden]{display:none}
+.dishes p{margin:.25rem 0 0;color:var(--muted)}
+.scroll{overflow-x:auto;margin:2rem 0 1rem}
+.cmp{border-collapse:collapse;width:100%;min-width:480px}
+.cmp caption{text-align:left;font:800 1.3rem "Bricolage Grotesque",sans-serif;padding-bottom:.6rem}
+.cmp th,.cmp td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{border-bottom:2px solid var(--ink)}
+.cmp tbody th{font-weight:600}
 footer{background:var(--pond);color:var(--on-pond);padding:2.5rem 0 7rem}
 footer a{color:var(--yolk)}
 footer p{margin:.3rem 0;color:#c5dcd3}
@@ -182,6 +195,44 @@ footer p{margin:.3rem 0;color:#c5dcd3}
       <div><h3>Cangkang lebih tebal</h3><p>Lebih tahan benturan, jadi lebih aman dikirim dan disimpan.</p></div>
       <div><h3>Dikemas aman</h3><p>Tiap pesanan ditata dengan sekat dan pelindung supaya sampai utuh.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="masak" aria-labelledby="h-masak">
+  <div class="wrap">
+    <h2 id="h-masak">Masak apa dengan telur bebek?</h2>
+    <p>Untuk telur ceplok biasa, telur ayam sudah cukup. Tetapi untuk hidangan di bawah ini, telur bebek biasanya memberi hasil yang lebih kaya dan lebih mantap.</p>
+    <div class="chips" role="group" aria-label="Filter jenis masakan">
+      <button type="button" class="chip" data-f="all" aria-pressed="true">Semua</button>
+      <button type="button" class="chip" data-f="kue" aria-pressed="false">Kue dan roti</button>
+      <button type="button" class="chip" data-f="gurih" aria-pressed="false">Hidangan gurih</button>
+      <button type="button" class="chip" data-f="awet" aria-pressed="false">Awetan</button>
+    </div>
+    <ul class="dishes" id="dishes">
+      <li data-k="kue"><h3>Bolu, bolu kukus, dan chiffon</h3><p>Putih telur bebek umumnya lebih kuat saat dikocok, jadi volumenya tinggi dan stabil. Kuningnya berlemak, remahnya lebih lembut dan lembap.</p></li>
+      <li data-k="kue"><h3>Lapis legit dan bolu kuning telur</h3><p>Kuning telurnya besar dan pekat. Warnanya keemasan dan rasanya lebih kaya dibanding telur ayam.</p></li>
+      <li data-k="kue"><h3>Roti, brioche, dan donat</h3><p>Lemak pada kuning telur membuat adonan lebih empuk dan berwarna kuning cantik.</p></li>
+      <li data-k="kue"><h3>Meringue dan pavlova</h3><p>Putih telur yang kuat menghasilkan busa kaku dan mengilap, cocok untuk kue kering dan topping.</p></li>
+      <li data-k="gurih"><h3>Martabak telur</h3><p>Bahan klasik martabak telur. Isiannya lebih gurih dan tebal dibanding memakai telur ayam.</p></li>
+      <li data-k="gurih"><h3>Puding karamel, flan, dan es krim</h3><p>Kandungan lemak yang lebih tinggi membuat custard lebih creamy dan halus.</p></li>
+      <li data-k="gurih"><h3>Mayones, hollandaise, dan carbonara</h3><p>Kuning telur pekat membentuk saus yang lebih kental, mengilap, dan kaya rasa.</p></li>
+      <li data-k="gurih"><h3>Mi telur dan pasta buatan sendiri</h3><p>Adonan lebih kenyal dan warnanya kuning pekat tanpa pewarna.</p></li>
+      <li data-k="awet"><h3>Telur asin</h3><p>Pilihan utama. Kuningnya jadi berminyak dan berpasir (masir), hasil yang sulit ditiru telur ayam.</p></li>
+      <li data-k="awet"><h3>Telur pindang dan telur bumbu</h3><p>Cangkang yang lebih tebal lebih tahan direbus lama dan direndam bumbu.</p></li>
+    </ul>
+    <div class="scroll"><table class="cmp">
+      <caption>Telur bebek dan telur ayam</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Telur bebek</th><th scope="col">Telur ayam</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Ukuran</th><td>Lebih besar</td><td>Lebih kecil</td></tr>
+        <tr><th scope="row">Kuning telur</th><td>Besar, pekat, berlemak</td><td>Lebih kecil dan ringan</td></tr>
+        <tr><th scope="row">Putih telur</th><td>Kuat saat dikocok, lebih kenyal bila dimasak</td><td>Lebih lunak</td></tr>
+        <tr><th scope="row">Cangkang</th><td>Lebih tebal</td><td>Lebih tipis</td></tr>
+        <tr><th scope="row">Rasa</th><td>Gurih dan kaya</td><td>Lebih ringan</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><strong>Tips:</strong> Kalau terasa amis, cuci cangkang sampai bersih dan beri sedikit perasan jeruk nipis atau daun jeruk saat memasak. Masak telur sampai matang sempurna, dan masak dengan api kecil sampai sedang agar putihnya tidak alot. Simpan di kulkas.</p>
+    <a class="btn btn-wa" href="#" data-wa data-loc="masak">Pesan telur bebek</a>
   </div>
 </section>
 
@@ -250,6 +301,7 @@ footer p{margin:.3rem 0;color:#c5dcd3}
     <details><summary>Apa bedanya telur bebek dan telur ayam?</summary><p>Telur bebek biasanya lebih besar, kuning telurnya lebih besar dan pekat, dan cangkangnya lebih tebal. Rasanya lebih gurih.</p></details>
     <details><summary>Bagaimana cara mengecek telur bebek masih segar?</summary><p>Masukkan telur ke dalam air. Telur segar tenggelam dan berbaring di dasar. Telur yang berdiri atau mengambang sebaiknya tidak dipakai.</p></details>
     <details><summary>Berapa lama telur bebek bisa disimpan?</summary><p>Simpan di tempat sejuk dan kering, atau di kulkas. Di kulkas telur bisa bertahan beberapa minggu.</p></details>
+    <details><summary>Apakah telur bebek berbau amis?</summary><p>Bisa sedikit amis jika tidak diolah dengan baik. Cuci cangkang sampai bersih, lalu tambahkan sedikit perasan jeruk nipis, daun jeruk, atau jahe saat memasak.</p></details>
     <details><summary>Bagaimana cara memesan?</summary><p>Isi formulir pemesanan atau klik tombol WhatsApp. Pesan Anda terisi otomatis dan langsung terkirim ke penjual.</p></details>
     <details><summary>Apakah ongkos kirim bisa disesuaikan dan bisa COD?</summary><p>Bisa. Ongkos kirim menyesuaikan lokasi Anda dan tersedia COD (bayar di tempat). Tanyakan lewat WhatsApp untuk kepastian di daerah Anda.</p></details>
   </div>
@@ -286,6 +338,13 @@ footer p{margin:.3rem 0;color:#c5dcd3}
     a.href=wa(hello);a.target="_blank";a.rel="noopener";
     a.addEventListener("click",function(){track("whatsapp_click",{location:a.getAttribute("data-loc")})});
   });
+  var chips=document.querySelectorAll(".chip"),dl=document.querySelectorAll("#dishes li");
+  chips.forEach(function(c){c.addEventListener("click",function(){
+    var f=c.getAttribute("data-f");
+    chips.forEach(function(x){x.setAttribute("aria-pressed",String(x===c))});
+    dl.forEach(function(li){li.hidden=!(f==="all"||li.getAttribute("data-k")===f)});
+    track("dish_filter",{filter:f});
+  })});
   var sel=document.getElementById("paket"),qty=document.getElementById("qty"),tot=document.getElementById("total");
   function rp(n){return "Rp"+n.toLocaleString("id-ID")}
   function calc(){
