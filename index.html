@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Telur Bebek Segar, Pesan Mudah via WhatsApp</title>
 <meta name="claude:search" content="Halaman penjualan telur bebek segar dalam bahasa Indonesia. Pengunjung melihat daftar harga, memilih paket, lalu memesan lewat WhatsApp dengan pesan yang terisi otomatis. Tampilan hijau kebiruan seperti cangkang telur bebek dengan aksen kuning telur. Mirip toko online kecil atau landing page UMKM.">
-<meta name="description" content="Beli telur bebek segar, dikemas rapi dan aman. Pilih paket isi 10, tray 30, atau grosir, lalu pesan langsung lewat WhatsApp +62 899-9587-888.">
+<meta name="description" content="Beli telur bebek segar, dikemas rapi dan aman. Beli satuan, isi 10, tray 30, atau grosir, lalu pesan langsung lewat WhatsApp +62 899-9587-888.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#12332f">
 <link rel="canonical" href="https://warvida.github.io/telur/">
@@ -21,8 +21,9 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"LocalBusiness","@id":"#toko","name":"Telur Bebek Segar","telephone":"+628999587888","url":"https://warvida.github.io/telur/","priceRange":"Rp28.000 - Rp460.000","areaServed":"ID","sameAs":["https://wa.me/628999587888"]},
-{"@type":"Product","name":"Telur Bebek Segar","description":"Telur bebek segar dalam paket isi 10, tray 30, dan grosir 180 butir.","brand":{"@type":"Brand","name":"Telur Bebek Segar"},"offers":[
+{"@type":"LocalBusiness","@id":"#toko","name":"Telur Bebek Segar","telephone":"+628999587888","url":"https://warvida.github.io/telur/","priceRange":"Rp3.000 - Rp460.000","areaServed":"ID","sameAs":["https://wa.me/628999587888"]},
+{"@type":"Product","name":"Telur Bebek Segar","description":"Telur bebek segar satuan 1 butir, isi 10, tray 30, dan grosir 180 butir.","brand":{"@type":"Brand","name":"Telur Bebek Segar"},"offers":[
+{"@type":"Offer","name":"Satuan 1 butir","price":"3000","priceCurrency":"IDR","availability":"https://schema.org/InStock","seller":{"@id":"#toko"}},
 {"@type":"Offer","name":"Isi 10 butir","price":"28000","priceCurrency":"IDR","availability":"https://schema.org/InStock","seller":{"@id":"#toko"}},
 {"@type":"Offer","name":"Tray 30 butir","price":"80000","priceCurrency":"IDR","availability":"https://schema.org/InStock","seller":{"@id":"#toko"}},
 {"@type":"Offer","name":"Grosir 180 butir","price":"460000","priceCurrency":"IDR","availability":"https://schema.org/InStock","seller":{"@id":"#toko"}}]},
@@ -159,7 +160,8 @@ footer p{margin:.3rem 0;color:#c5dcd3}
     <h2 id="h-harga">Pilih paket sesuai kebutuhan</h2>
     <p>Beli eceran untuk dapur rumah, atau ambil grosir untuk warung, katering, dan usaha kue.</p>
     <ul class="price">
-      <li><span class="nm">Isi 10 butir</span><span class="ds">Cocok untuk keluarga kecil dan percobaan pertama.</span><span class="rp">Rp28.000<small>sekitar Rp2.800 per butir</small></span></li>
+      <li><span class="nm">Satuan 1 butir</span><span class="ds">Untuk mencoba dulu atau kebutuhan sedikit.</span><span class="rp">Rp3.000<small>per butir</small></span></li>
+      <li><span class="nm">Isi 10 butir</span><span class="ds">Cocok untuk keluarga kecil dan percobaan pertama.</span><span class="rp">Rp28.000<small>hemat Rp2.000 dibanding satuan</small></span></li>
       <li><span class="nm">Tray 30 butir</span><span class="ds">Pilihan paling banyak dipesan untuk stok seminggu.</span><span class="rp">Rp80.000<small>sekitar Rp2.667 per butir</small></span></li>
       <li><span class="nm">Grosir 180 butir</span><span class="ds">Untuk warung, katering, dan pembuat telur asin.</span><span class="rp">Rp460.000<small>sekitar Rp2.556 per butir</small></span></li>
     </ul>
@@ -200,12 +202,13 @@ footer p{margin:.3rem 0;color:#c5dcd3}
       <div class="row">
         <label>Paket
           <select id="paket" name="paket">
+            <option value="Satuan 1 butir|3000">Satuan 1 butir, Rp3.000</option>
             <option value="Isi 10 butir|28000">Isi 10 butir, Rp28.000</option>
             <option value="Tray 30 butir|80000" selected>Tray 30 butir, Rp80.000</option>
             <option value="Grosir 180 butir|460000">Grosir 180 butir, Rp460.000</option>
           </select>
         </label>
-        <label>Jumlah paket
+        <label>Jumlah
           <input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric">
         </label>
       </div>
