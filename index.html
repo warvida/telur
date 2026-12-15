@@ -21,7 +21,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"LocalBusiness","@id":"#toko","name":"Telur Bebek Segar","telephone":"+628999587888","url":"https://warvida.github.io/telur/","priceRange":"Rp3.000 - Rp460.000","areaServed":"ID","sameAs":["https://wa.me/628999587888"]},
+{"@type":"LocalBusiness","@id":"#toko","name":"Telur Bebek Segar","telephone":"+628999587888","url":"https://warvida.github.io/telur/","priceRange":"Rp3.000 - Rp460.000","areaServed":"ID","geo":{"@type":"GeoCoordinates","latitude":-7.592204,"longitude":112.1269209},"hasMap":"https://maps.app.goo.gl/EDZY7foKoAhTnKubA","sameAs":["https://wa.me/628999587888"]},
 {"@type":"Product","name":"Telur Bebek Segar","description":"Telur bebek segar satuan 1 butir, isi 10, tray 30, dan grosir 180 butir.","brand":{"@type":"Brand","name":"Telur Bebek Segar"},"offers":[
 {"@type":"Offer","name":"Satuan 1 butir","price":"3000","priceCurrency":"IDR","availability":"https://schema.org/InStock","seller":{"@id":"#toko"}},
 {"@type":"Offer","name":"Isi 10 butir","price":"28000","priceCurrency":"IDR","availability":"https://schema.org/InStock","seller":{"@id":"#toko"}},
@@ -31,7 +31,8 @@
 {"@type":"Question","name":"Apa bedanya telur bebek dan telur ayam?","acceptedAnswer":{"@type":"Answer","text":"Telur bebek biasanya lebih besar, kuning telurnya lebih besar dan pekat, dan cangkangnya lebih tebal. Rasanya lebih gurih."}},
 {"@type":"Question","name":"Bagaimana cara mengecek telur bebek masih segar?","acceptedAnswer":{"@type":"Answer","text":"Masukkan telur ke dalam air. Telur segar tenggelam dan berbaring di dasar. Telur yang berdiri atau mengambang sebaiknya tidak dipakai."}},
 {"@type":"Question","name":"Berapa lama telur bebek bisa disimpan?","acceptedAnswer":{"@type":"Answer","text":"Simpan di tempat sejuk dan kering, atau di kulkas. Di kulkas telur bisa bertahan beberapa minggu."}},
-{"@type":"Question","name":"Bagaimana cara memesan?","acceptedAnswer":{"@type":"Answer","text":"Isi formulir pemesanan atau klik tombol WhatsApp. Pesan Anda terisi otomatis dan langsung terkirim ke penjual."}}]}
+{"@type":"Question","name":"Bagaimana cara memesan?","acceptedAnswer":{"@type":"Answer","text":"Isi formulir pemesanan atau klik tombol WhatsApp. Pesan Anda terisi otomatis dan langsung terkirim ke penjual."}},
+{"@type":"Question","name":"Apakah ongkos kirim bisa disesuaikan dan bisa COD?","acceptedAnswer":{"@type":"Answer","text":"Bisa. Ongkos kirim menyesuaikan lokasi Anda dan tersedia COD (bayar di tempat). Tanyakan lewat WhatsApp untuk kepastian di daerah Anda."}}]}
 ]}
 </script>
 
@@ -119,6 +120,9 @@ summary{cursor:pointer;font:500 1.15rem "Bricolage Grotesque",system-ui,sans-ser
 details[open] summary{color:var(--ink)}
 details p{margin:.6rem 0 0;color:var(--muted)}
 
+.map{margin:1.5rem 0 1.2rem;border:2px solid var(--ink);border-radius:12px;overflow:hidden;aspect-ratio:16/9;max-height:420px;background:var(--surface)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:600px){.map{aspect-ratio:4/3}}
 footer{background:var(--pond);color:var(--on-pond);padding:2.5rem 0 7rem}
 footer a{color:var(--yolk)}
 footer p{margin:.3rem 0;color:#c5dcd3}
@@ -165,7 +169,7 @@ footer p{margin:.3rem 0;color:#c5dcd3}
       <li><span class="nm">Tray 30 butir</span><span class="ds">Pilihan paling banyak dipesan untuk stok seminggu.</span><span class="rp">Rp80.000<small>sekitar Rp2.667 per butir</small></span></li>
       <li><span class="nm">Grosir 180 butir</span><span class="ds">Untuk warung, katering, dan pembuat telur asin.</span><span class="rp">Rp460.000<small>sekitar Rp2.556 per butir</small></span></li>
     </ul>
-    <p class="note">Harga belum termasuk ongkos kirim dan bisa berubah. Tanyakan harga terbaru lewat WhatsApp.</p>
+    <p class="note">Harga belum termasuk ongkos kirim. Ongkos kirim dan COD (bayar di tempat) bisa disesuaikan dengan lokasi Anda. Tanyakan lewat WhatsApp.</p>
   </div>
 </section>
 
@@ -187,7 +191,7 @@ footer p{margin:.3rem 0;color:#c5dcd3}
     <ol class="steps">
       <li><h3>Isi formulir</h3><p>Pilih paket dan jumlah, lalu tulis nama dan alamat Anda.</p></li>
       <li><h3>Kirim lewat WhatsApp</h3><p>Pesan sudah terisi otomatis. Anda tinggal menekan kirim.</p></li>
-      <li><h3>Bayar dan terima</h3><p>Kami konfirmasi total dan ongkir, lalu telur dikirim ke alamat Anda.</p></li>
+      <li><h3>Bayar dan terima</h3><p>Kami konfirmasi total dan ongkir. Pembayaran bisa COD, lalu telur dikirim ke alamat Anda.</p></li>
     </ol>
   </div>
 </section>
@@ -212,6 +216,12 @@ footer p{margin:.3rem 0;color:#c5dcd3}
           <input id="qty" type="number" min="1" max="99" value="1" inputmode="numeric">
         </label>
       </div>
+      <label>Pengiriman dan pembayaran
+        <select id="kirim">
+          <option value="Kirim ke alamat, ongkir menyesuaikan lokasi">Kirim ke alamat, ongkir menyesuaikan lokasi</option>
+          <option value="COD (bayar di tempat)">COD, bayar di tempat</option>
+        </select>
+      </label>
       <label>Nama
         <input id="nama" type="text" autocomplete="name" placeholder="Nama Anda">
       </label>
@@ -225,6 +235,15 @@ footer p{margin:.3rem 0;color:#c5dcd3}
   </div>
 </section>
 
+<section aria-labelledby="h-lokasi">
+  <div class="wrap">
+    <h2 id="h-lokasi">Lokasi kami</h2>
+    <p>Lihat lokasi kami di peta dan buka petunjuk arah lewat Google Maps.</p>
+    <div class="map"><iframe title="Peta lokasi Telur Bebek Segar" src="https://www.google.com/maps?q=-7.592204,112.1269209&amp;z=17&amp;hl=id&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <a class="btn btn-ghost" href="https://maps.app.goo.gl/EDZY7foKoAhTnKubA" target="_blank" rel="noopener">Buka di Google Maps</a>
+  </div>
+</section>
+
 <section aria-labelledby="h-faq">
   <div class="wrap">
     <h2 id="h-faq">Pertanyaan yang sering ditanyakan</h2>
@@ -232,6 +251,7 @@ footer p{margin:.3rem 0;color:#c5dcd3}
     <details><summary>Bagaimana cara mengecek telur bebek masih segar?</summary><p>Masukkan telur ke dalam air. Telur segar tenggelam dan berbaring di dasar. Telur yang berdiri atau mengambang sebaiknya tidak dipakai.</p></details>
     <details><summary>Berapa lama telur bebek bisa disimpan?</summary><p>Simpan di tempat sejuk dan kering, atau di kulkas. Di kulkas telur bisa bertahan beberapa minggu.</p></details>
     <details><summary>Bagaimana cara memesan?</summary><p>Isi formulir pemesanan atau klik tombol WhatsApp. Pesan Anda terisi otomatis dan langsung terkirim ke penjual.</p></details>
+    <details><summary>Apakah ongkos kirim bisa disesuaikan dan bisa COD?</summary><p>Bisa. Ongkos kirim menyesuaikan lokasi Anda dan tersedia COD (bayar di tempat). Tanyakan lewat WhatsApp untuk kepastian di daerah Anda.</p></details>
   </div>
 </section>
 </main>
@@ -240,6 +260,7 @@ footer p{margin:.3rem 0;color:#c5dcd3}
   <div class="wrap">
     <h2>Telur Bebek Segar</h2>
     <p>WhatsApp: <a href="#" data-wa data-loc="footer">+62 899-9587-888</a></p>
+    <p><a href="https://maps.app.goo.gl/EDZY7foKoAhTnKubA" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a></p>
     <p>Pesan, tanya harga grosir, atau minta kirim hari ini lewat WhatsApp.</p>
   </div>
 </footer>
@@ -279,7 +300,7 @@ footer p{margin:.3rem 0;color:#c5dcd3}
     if(!nama||!al){err.textContent="Isi nama dan alamat dulu, supaya pesanan bisa kami proses.";return}
     err.textContent="";
     var c=calc();
-    var msg="Halo, saya mau pesan telur bebek segar.\n\nPaket: "+c.name+"\nJumlah: "+c.q+"\nPerkiraan total: "+rp(c.price*c.q)+" (belum ongkir)\n\nNama: "+nama+"\nAlamat: "+al+utm();
+    var msg="Halo, saya mau pesan telur bebek segar.\n\nPaket: "+c.name+"\nJumlah: "+c.q+"\nPerkiraan total: "+rp(c.price*c.q)+" (belum ongkir)\nPengiriman: "+document.getElementById("kirim").value+"\n\nNama: "+nama+"\nAlamat: "+al+utm();
     track("order_submit",{package:c.name,quantity:c.q,value:c.price*c.q,currency:"IDR"});
     window.open(wa(msg),"_blank","noopener");
   });
